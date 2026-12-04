@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -24,7 +25,7 @@
   </div>
 
   <button class="cart-button" onclick="toggleCart()">
-    🛍️ <span data-ka="კალათა" data-en="Cart">კალათა</span>
+    ♡ <span data-ka="ჩანთა" data-en="Bag">ჩანთა</span>
     (<span id="cart-count">0</span>)
   </button>
 </header>
@@ -49,31 +50,38 @@
         <div class="product-image image-one">✧</div>
         <h3 data-ka="სამაჯური" data-en="Bracelet">სამაჯური</h3>
         <p>30 ₾</p>
-        <button class="main-button" onclick="addToCart(1)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+        <button class="main-button" onclick="addToCart(1)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
       <article class="product">
         <div class="product-image image-two">◇</div>
         <h3 data-ka="ყელსაბამი" data-en="Necklace">ყელსაბამი</h3>
         <p>35 ₾</p>
-        <button class="main-button" onclick="addToCart(2)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+        <button class="main-button" onclick="addToCart(2)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
       <article class="product">
         <div class="product-image image-three">♡</div>
         <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
         <p>25 ₾</p>
-        <button class="main-button" onclick="addToCart(3)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+        <button class="main-button" onclick="addToCart(3)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
     </div>
   </section>
 
   <section class="cart-section" id="cart">
-    <h2 data-ka="შენი კალათა" data-en="Your Cart">შენი კალათა</h2>
-    <div id="cart-items" data-ka="კალათა ცარიელია" data-en="Your cart is empty">კალათა ცარიელია</div>
-    <h3><span data-ka="ჯამი:" data-en="Total:">ჯამი:</span> <span id="cart-total">0</span> ₾</h3>
-    <button class="main-button" onclick="checkout()" data-ka="შეკვეთის გაგრძელება Instagram-ზე" data-en="Continue order on Instagram">შეკვეთის გაგრძელება Instagram-ზე</button>
+    <p class="eyebrow">SASSY JEWELLERY</p>
+    <h2 data-ka="შენი ჩანთა" data-en="Your Bag">შენი ჩანთა</h2>
+
+    <div id="cart-items" data-ka="შენი ჩანთა ჯერ ცარიელია ♡" data-en="Your bag is empty ♡">შენი ჩანთა ჯერ ცარიელია ♡</div>
+
+    <h3>
+      <span data-ka="ჯამი:" data-en="Subtotal:">ჯამი:</span>
+      <span id="cart-total">0</span> ₾
+    </h3>
+
+    <button class="main-button" onclick="checkout()" data-ka="შეკვეთის გაგრძელება" data-en="Proceed to order">შეკვეთის გაგრძელება</button>
   </section>
 
   <section class="about" id="about">
@@ -133,8 +141,8 @@ function renderCart() {
 
   if (cart.length === 0) {
     cartItems.textContent = currentLanguage === "ka"
-      ? "კალათა ცარიელია"
-      : "Your cart is empty";
+      ? "შენი ჩანთა ჯერ ცარიელია ♡"
+      : "Your bag is empty ♡";
   } else {
     cartItems.innerHTML = "";
 
@@ -174,8 +182,8 @@ function toggleCart() {
 function checkout() {
   if (cart.length === 0) {
     alert(currentLanguage === "ka"
-      ? "გთხოვ, ჯერ დაამატე პროდუქტი კალათაში."
-      : "Please add a product to your cart first.");
+      ? "გთხოვ, ჯერ დაამატე პროდუქტი ჩანთაში."
+      : "Please add a product to your bag first.");
     return;
   }
 
@@ -201,7 +209,8 @@ function checkout() {
     navigator.clipboard.writeText(message)
       .then(() => alert(currentLanguage === "ka"
         ? "შეკვეთის ტექსტი დაკოპირდა! Instagram-ზე გახსნის შემდეგ ჩასვი შეტყობინებაში."
-        : "Order copied! Paste the message into Instagram."));
+        : "Order copied! Paste the message into Instagram."))
+      .catch(() => alert(message));
   } else {
     alert(message);
   }
