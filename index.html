@@ -44,44 +44,14 @@
     <p class="eyebrow" data-ka="SASSY-ის არჩევანი" data-en="THE SASSY EDIT">SASSY-ის არჩევანი</p>
     <h2 data-ka="ჩვენი კოლექცია" data-en="Our Collection">ჩვენი კოლექცია</h2>
 
-    <div class="products">
-
-      <article class="product">
-        <img class="product-image" src="bracelet.jpg" alt="SASSY Bracelet">
-        <h3 data-ka="სამაჯური" data-en="Bracelet">სამაჯური</h3>
-        <p>30 ₾</p>
-        <button class="main-button" onclick="addToCart(1)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
-      </article>
-
-      <article class="product">
-        <img class="product-image" src="necklace.jpg" alt="SASSY Necklace">
-        <h3 data-ka="ყელსაბამი" data-en="Necklace">ყელსაბამი</h3>
-        <p>35 ₾</p>
-        <button class="main-button" onclick="addToCart(2)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
-      </article>
-
-      <article class="product">
-        <img class="product-image" src="earrings.jpg" alt="SASSY Earrings">
-        <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
-        <p>25 ₾</p>
-        <button class="main-button" onclick="addToCart(3)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
-      </article>
-
-      <article class="product">
-        <img class="product-image" src="ring.jpg" alt="SASSY Ring">
-        <h3 data-ka="ბეჭედი" data-en="Ring">ბეჭედი</h3>
-        <p>25 ₾</p>
-        <button class="main-button" onclick="addToCart(4)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
-      </article>
-
-    </div>
+    <div id="product-categories"></div>
   </section>
 
   <section class="cart-section" id="cart">
     <p class="eyebrow">SASSY JEWELLERY</p>
     <h2 data-ka="შენი ჩანთა" data-en="Your Bag">შენი ჩანთა</h2>
 
-    <div id="cart-items" data-ka="შენი ჩანთა ჯერ ცარიელია ♡" data-en="Your bag is empty ♡">შენი ჩანთა ჯერ ცარიელია ♡</div>
+    <div id="cart-items">შენი ჩანთა ჯერ ცარიელია ♡</div>
 
     <h3>
       <span data-ka="ჯამი:" data-en="Subtotal:">ჯამი:</span>
@@ -105,15 +75,153 @@
 </footer>
 
 <script>
-const products = [
-  { id: 1, nameKa: "სამაჯური", nameEn: "Bracelet", price: 30 },
-  { id: 2, nameKa: "ყელსაბამი", nameEn: "Necklace", price: 35 },
-  { id: 3, nameKa: "საყურეები", nameEn: "Earrings", price: 25 },
-  { id: 4, nameKa: "ბეჭედი", nameEn: "Ring", price: 25 }
+const categories = [
+  {
+    id: "bracelet",
+    nameKa: "სამაჯურები",
+    nameEn: "Bracelets",
+    price: 30,
+    photos: [
+      "bracelet-1.jpg",
+      "bracelet-2.jpg",
+      "bracelet-3.jpg",
+      "bracelet-4.jpg",
+      "bracelet-5.jpg",
+      "bracelet-6.jpg"
+    ]
+  },
+  {
+    id: "necklace",
+    nameKa: "ყელსაბამები",
+    nameEn: "Necklaces",
+    price: 35,
+    photos: [
+      "necklace-1.jpg",
+      "necklace-2.jpg",
+      "necklace-3.jpg",
+      "necklace-4.jpg",
+      "necklace-5.jpg",
+      "necklace-6.jpg",
+      "necklace-7.jpg",
+      "necklace-8.jpg",
+      "necklace-9.jpg",
+      "necklace-10.jpg",
+      "necklace-11.jpg",
+      "necklace-12.jpg",
+      "necklace-13.jpg",
+      "necklace-14.jpg",
+      "necklace-15.jpg",
+      "necklace-16.jpg",
+      "necklace-17.jpg"
+    ]
+  },
+  {
+    id: "earrings",
+    nameKa: "საყურეები",
+    nameEn: "Earrings",
+    price: 25,
+    photos: [
+      "earrings-1.jpg",
+      "earrings-2.jpg",
+      "earrings-3.jpg",
+      "earrings-4.jpg",
+      "earrings-5.jpg",
+      "earrings-6.jpg",
+      "earrings-7.jpg",
+      "earrings-8.jpg"
+    ]
+  },
+  {
+    id: "ring",
+    nameKa: "ბეჭდები",
+    nameEn: "Rings",
+    price: 25,
+    photos: [
+      "ring-1.jpg",
+      "ring-2.jpg",
+      "ring-3.jpg"
+    ]
+  }
 ];
 
+let products = [];
 let cart = [];
 let currentLanguage = "ka";
+
+categories.forEach(category => {
+  category.photos.forEach((photo, index) => {
+    products.push({
+      id: category.id + "-" + (index + 1),
+      categoryId: category.id,
+      nameKa: category.nameKa,
+      nameEn: category.nameEn,
+      photo: photo,
+      price: category.price,
+      number: index + 1
+    });
+  });
+});
+
+function renderProducts() {
+  const container = document.getElementById("product-categories");
+  container.innerHTML = "";
+
+  categories.forEach(category => {
+    const title = currentLanguage === "ka"
+      ? category.nameKa
+      : category.nameEn;
+
+    const section = document.createElement("div");
+    section.className = "category-section";
+
+    const heading = document.createElement("h2");
+    heading.className = "category-title";
+    heading.textContent = title;
+
+    const grid = document.createElement("div");
+    grid.className = "products";
+
+    const categoryProducts = products.filter(
+      product => product.categoryId === category.id
+    );
+
+    categoryProducts.forEach(product => {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const img = document.createElement("img");
+      img.className = "product-image";
+      img.src = product.photo;
+      img.alt = title + " " + product.number;
+      img.loading = "lazy";
+
+      const name = document.createElement("h3");
+      name.textContent = title + " " + product.number;
+
+      const price = document.createElement("p");
+      price.textContent = product.price + " ₾";
+
+      const button = document.createElement("button");
+      button.className = "main-button";
+      button.textContent = currentLanguage === "ka"
+        ? "ჩანთაში დამატება"
+        : "Add to Bag";
+
+      button.onclick = () => addToCart(product.id);
+
+      card.appendChild(img);
+      card.appendChild(name);
+      card.appendChild(price);
+      card.appendChild(button);
+
+      grid.appendChild(card);
+    });
+
+    section.appendChild(heading);
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+}
 
 function setLanguage(language) {
   currentLanguage = language;
@@ -124,6 +232,7 @@ function setLanguage(language) {
   });
 
   localStorage.setItem("sassy-language", language);
+  renderProducts();
   renderCart();
 }
 
@@ -156,17 +265,22 @@ function renderCart() {
 
     cart.forEach(item => {
       const product = products.find(p => p.id === item.id);
-      const name = currentLanguage === "ka" ? product.nameKa : product.nameEn;
+      const name = currentLanguage === "ka"
+        ? product.nameKa
+        : product.nameEn;
+
       const lineTotal = product.price * item.quantity;
 
       total += lineTotal;
       count += item.quantity;
 
       const row = document.createElement("p");
-      row.textContent = `${name} — ${item.quantity} × ${product.price} ₾ = ${lineTotal} ₾ `;
+      row.textContent = `${name} ${product.number} — ${item.quantity} × ${product.price} ₾ = ${lineTotal} ₾ `;
 
       const removeButton = document.createElement("button");
-      removeButton.textContent = currentLanguage === "ka" ? "წაშლა" : "Remove";
+      removeButton.textContent = currentLanguage === "ka"
+        ? "წაშლა"
+        : "Remove";
       removeButton.onclick = () => removeFromCart(item.id);
 
       row.appendChild(removeButton);
@@ -184,7 +298,9 @@ function removeFromCart(id) {
 }
 
 function toggleCart() {
-  document.getElementById("cart").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("cart").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function checkout() {
@@ -203,9 +319,11 @@ function checkout() {
 
   cart.forEach(item => {
     const product = products.find(p => p.id === item.id);
-    const name = currentLanguage === "ka" ? product.nameKa : product.nameEn;
+    const name = currentLanguage === "ka"
+      ? product.nameKa
+      : product.nameEn;
 
-    message += `${name} × ${item.quantity} — ${product.price * item.quantity} GEL\n`;
+    message += `${name} ${product.number} × ${item.quantity} — ${product.price * item.quantity} GEL\n`;
     total += product.price * item.quantity;
   });
 
@@ -228,7 +346,8 @@ function checkout() {
 
 const savedLanguage = localStorage.getItem("sassy-language");
 const browserLanguage = navigator.language.toLowerCase();
-const defaultLanguage = savedLanguage || (browserLanguage.startsWith("ka") ? "ka" : "en");
+const defaultLanguage = savedLanguage ||
+  (browserLanguage.startsWith("ka") ? "ka" : "en");
 
 setLanguage(defaultLanguage);
 renderCart();
