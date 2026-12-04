@@ -47,24 +47,31 @@
     <div class="products">
 
       <article class="product">
-        <div class="product-image image-one">✧</div>
+        <img class="product-image" src="bracelet.jpg" alt="SASSY Bracelet">
         <h3 data-ka="სამაჯური" data-en="Bracelet">სამაჯური</h3>
         <p>30 ₾</p>
         <button class="main-button" onclick="addToCart(1)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
       <article class="product">
-        <div class="product-image image-two">◇</div>
+        <img class="product-image" src="necklace.jpg" alt="SASSY Necklace">
         <h3 data-ka="ყელსაბამი" data-en="Necklace">ყელსაბამი</h3>
         <p>35 ₾</p>
         <button class="main-button" onclick="addToCart(2)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
       <article class="product">
-        <div class="product-image image-three">♡</div>
+        <img class="product-image" src="earrings.jpg" alt="SASSY Earrings">
         <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
         <p>25 ₾</p>
         <button class="main-button" onclick="addToCart(3)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
+      </article>
+
+      <article class="product">
+        <img class="product-image" src="ring.jpg" alt="SASSY Ring">
+        <h3 data-ka="ბეჭედი" data-en="Ring">ბეჭედი</h3>
+        <p>25 ₾</p>
+        <button class="main-button" onclick="addToCart(4)" data-ka="ჩანთაში დამატება" data-en="Add to Bag">ჩანთაში დამატება</button>
       </article>
 
     </div>
@@ -101,7 +108,8 @@
 const products = [
   { id: 1, nameKa: "სამაჯური", nameEn: "Bracelet", price: 30 },
   { id: 2, nameKa: "ყელსაბამი", nameEn: "Necklace", price: 35 },
-  { id: 3, nameKa: "საყურეები", nameEn: "Earrings", price: 25 }
+  { id: 3, nameKa: "საყურეები", nameEn: "Earrings", price: 25 },
+  { id: 4, nameKa: "ბეჭედი", nameEn: "Ring", price: 25 }
 ];
 
 let cart = [];
