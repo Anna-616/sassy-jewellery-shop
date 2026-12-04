@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
 
 :root {
@@ -167,75 +168,84 @@ button, a {
   text-align: center;
 }
 
-.collection h2,
-.cart-section h2,
-.about h2 {
+.collection > h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 48px;
   font-weight: 400;
-  margin-bottom: 45px;
+  margin-bottom: 55px;
+}
+
+.category-section {
+  margin-bottom: 75px;
+}
+
+.category-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e8dfd2;
 }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .product {
-  background: white;
-  padding: 18px 18px 28px;
+  background: var(--white);
+  padding: 12px 12px 24px;
   transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 0;
 }
 
 .product:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
 }
 
 .product-image {
-  height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 85px;
-  color: var(--gold);
-  margin-bottom: 20px;
-}
-
-.image-one {
-  background: linear-gradient(135deg, #eee5d8, #d8c3a5);
-}
-
-.image-two {
-  background: linear-gradient(135deg, #e9e0d5, #f7f1e8);
-}
-
-.image-three {
-  background: linear-gradient(135deg, #f3e8db, #d9c7b2);
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #f7f3ed;
+  margin-bottom: 17px;
 }
 
 .product h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
+  font-size: 23px;
   font-weight: 500;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .product p {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--gold);
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 .product .main-button {
   width: 100%;
+  padding: 12px 8px;
+  font-size: 10px;
 }
 
 .cart-section {
   background: var(--cream);
   padding: 75px 7%;
   text-align: center;
+}
+
+.cart-section h2,
+.about h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
 }
 
 .cart-section h2 {
@@ -309,7 +319,13 @@ footer p + p {
   margin-top: 7px;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
   .header {
     justify-content: center;
   }
@@ -322,7 +338,12 @@ footer p + p {
   }
 
   .products {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .product-image {
+    height: 220px;
   }
 }
 
@@ -343,18 +364,26 @@ footer p + p {
     font-size: 10px;
   }
 
-  .products {
-    grid-template-columns: 1fr;
+  .product {
+    padding: 9px 9px 18px;
   }
 
   .product-image {
-    height: 250px;
+    height: 190px;
   }
 
-  .collection h2,
+  .category-title {
+    font-size: 32px;
+  }
+
+  .collection > h2,
   .cart-section h2,
   .about h2 {
     font-size: 38px;
+  }
+
+  .collection {
+    padding: 60px 15px;
   }
 
   .hero {
