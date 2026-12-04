@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -10,116 +9,213 @@
 </head>
 <body>
 
-  <header class="header">
-    <a href="#" class="logo">SASSY <span>JEWELLERY</span></a>
+<header class="header">
+  <a href="#" class="logo">SASSY <span>JEWELLERY</span></a>
 
-    <nav class="nav">
-      <a href="#home" data-ka="მთავარი" data-en="Home">მთავარი</a>
-      <a href="#collection" data-ka="კოლექცია" data-en="Collection">კოლექცია</a>
-      <a href="#about" data-ka="ჩვენ შესახებ" data-en="About us">ჩვენ შესახებ</a>
-    </nav>
+  <nav class="nav">
+    <a href="#home" data-ka="მთავარი" data-en="Home">მთავარი</a>
+    <a href="#collection" data-ka="კოლექცია" data-en="Collection">კოლექცია</a>
+    <a href="#about" data-ka="ჩვენ შესახებ" data-en="About us">ჩვენ შესახებ</a>
+  </nav>
 
-    <div class="languages">
-      <button onclick="setLanguage('ka')">ქართული</button>
-      <button onclick="setLanguage('en')">EN</button>
+  <div class="languages">
+    <button onclick="setLanguage('ka')">ქართული</button>
+    <button onclick="setLanguage('en')">EN</button>
+  </div>
+
+  <button class="cart-button" onclick="toggleCart()">
+    🛍️ <span data-ka="კალათა" data-en="Cart">კალათა</span>
+    (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow" data-ka="ელეგანტურობა ყოველდღე" data-en="ELEGANCE EVERY DAY">ელეგანტურობა ყოველდღე</p>
+      <h1 data-ka="შენი სტილი. შენი ბრწყინვალება." data-en="Your style. Your sparkle.">შენი სტილი. შენი ბრწყინვალება.</h1>
+      <p class="hero-text" data-ka="აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს." data-en="Discover jewelry that celebrates your individuality.">აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს.</p>
+      <a href="#collection" class="main-button" data-ka="კოლექციის ნახვა" data-en="Explore collection">კოლექციის ნახვა</a>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow" data-ka="ელეგანტურობა ყოველდღე" data-en="ELEGANCE EVERY DAY">
-          ელეგანტურობა ყოველდღე
-        </p>
+  <section class="collection" id="collection">
+    <p class="eyebrow" data-ka="SASSY-ის არჩევანი" data-en="THE SASSY EDIT">SASSY-ის არჩევანი</p>
+    <h2 data-ka="ჩვენი კოლექცია" data-en="Our Collection">ჩვენი კოლექცია</h2>
 
-        <h1 data-ka="შენი სტილი. შენი ბრწყინვალება." data-en="Your style. Your sparkle.">
-          შენი სტილი. შენი ბრწყინვალება.
-        </h1>
+    <div class="products">
 
-        <p class="hero-text"
-           data-ka="აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს."
-           data-en="Discover jewelry that celebrates your individuality.">
-          აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს.
-        </p>
+      <article class="product">
+        <div class="product-image image-one">✧</div>
+        <h3 data-ka="სამაჯური" data-en="Bracelet">სამაჯური</h3>
+        <p>30 ₾</p>
+        <button class="main-button" onclick="addToCart(1)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+      </article>
 
-        <a href="#collection" class="main-button"
-           data-ka="კოლექციის ნახვა" data-en="Explore collection">
-          კოლექციის ნახვა
-        </a>
-      </div>
-    </section>
+      <article class="product">
+        <div class="product-image image-two">◇</div>
+        <h3 data-ka="ყელსაბამი" data-en="Necklace">ყელსაბამი</h3>
+        <p>35 ₾</p>
+        <button class="main-button" onclick="addToCart(2)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+      </article>
 
-    <section class="collection" id="collection">
-      <p class="eyebrow" data-ka="SASSY-ის არჩევანი" data-en="THE SASSY EDIT">
-        SASSY-ის არჩევანი
-      </p>
+      <article class="product">
+        <div class="product-image image-three">♡</div>
+        <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
+        <p>25 ₾</p>
+        <button class="main-button" onclick="addToCart(3)" data-ka="კალათაში დამატება" data-en="Add to cart">კალათაში დამატება</button>
+      </article>
 
-      <h2 data-ka="ჩვენი კოლექცია" data-en="Our Collection">
-        ჩვენი კოლექცია
-      </h2>
+    </div>
+  </section>
 
-      <div class="products">
-        <article class="product">
-          <div class="product-image image-one">✧</div>
-          <h3 data-ka="სამაჯურები" data-en="Bracelets">სამაჯურები</h3>
-          <p data-ka="აღმოაჩინე შენი ფავორიტი" data-en="Find your favorite">აღმოაჩინე შენი ფავორიტი</p>
-        </article>
+  <section class="cart-section" id="cart">
+    <h2 data-ka="შენი კალათა" data-en="Your Cart">შენი კალათა</h2>
+    <div id="cart-items" data-ka="კალათა ცარიელია" data-en="Your cart is empty">კალათა ცარიელია</div>
+    <h3><span data-ka="ჯამი:" data-en="Total:">ჯამი:</span> <span id="cart-total">0</span> ₾</h3>
+    <button class="main-button" onclick="checkout()" data-ka="შეკვეთის გაგრძელება Instagram-ზე" data-en="Continue order on Instagram">შეკვეთის გაგრძელება Instagram-ზე</button>
+  </section>
 
-        <article class="product">
-          <div class="product-image image-two">◇</div>
-          <h3 data-ka="ყელსაბამები" data-en="Necklaces">ყელსაბამები</h3>
-          <p data-ka="დახვეწილი დეტალები" data-en="Delicate details">დახვეწილი დეტალები</p>
-        </article>
+  <section class="about" id="about">
+    <p class="eyebrow">SASSY JEWELLERY</p>
+    <h2 data-ka="პატარა დეტალები ქმნის დიდ განსხვავებას." data-en="Little details make a big difference.">პატარა დეტალები ქმნის დიდ განსხვავებას.</h2>
+    <p data-ka="შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს." data-en="Choose jewelry that expresses your personality.">შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს.</p>
+    <a class="main-button" href="https://www.instagram.com/sassy.jewellery_/" target="_blank" rel="noopener" data-ka="გვიპოვე Instagram-ზე" data-en="Find us on Instagram">გვიპოვე Instagram-ზე</a>
+  </section>
+</main>
 
-        <article class="product">
-          <div class="product-image image-three">♡</div>
-          <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
-          <p data-ka="შენი ყოველდღიური ელეგანტურობა" data-en="Everyday elegance">შენი ყოველდღიური ელეგანტურობა</p>
-        </article>
-      </div>
-    </section>
+<footer>
+  <p>© 2026 SASSY JEWELLERY</p>
+  <p data-ka="შექმნილია სიყვარულით ♡" data-en="Made with love ♡">შექმნილია სიყვარულით ♡</p>
+</footer>
 
-    <section class="about" id="about">
-      <p class="eyebrow">SASSY JEWELLERY</p>
-      <h2 data-ka="პატარა დეტალები ქმნის დიდ განსხვავებას."
-          data-en="Little details make a big difference.">
-        პატარა დეტალები ქმნის დიდ განსხვავებას.
-      </h2>
-      <p data-ka="შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს."
-         data-en="Choose jewelry that expresses your personality.">
-        შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს.
-      </p>
-      <a class="main-button" href="https://www.instagram.com/sassy.jewellery_/"
-         target="_blank" rel="noopener"
-         data-ka="შეკვეთა Instagram-ზე" data-en="Order on Instagram">
-        შეკვეთა Instagram-ზე
-      </a>
-    </section>
-  </main>
+<script>
+const products = [
+  { id: 1, nameKa: "სამაჯური", nameEn: "Bracelet", price: 30 },
+  { id: 2, nameKa: "ყელსაბამი", nameEn: "Necklace", price: 35 },
+  { id: 3, nameKa: "საყურეები", nameEn: "Earrings", price: 25 }
+];
 
-  <footer>
-    <p>© 2026 SASSY JEWELLERY</p>
-    <p data-ka="შექმნილია სიყვარულით ♡" data-en="Made with love ♡">შექმნილია სიყვარულით ♡</p>
-  </footer>
+let cart = [];
+let currentLanguage = "ka";
 
-  <script>
-    function setLanguage(language) {
-      document.documentElement.lang = language;
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
 
-      document.querySelectorAll("[data-ka]").forEach(element => {
-        element.textContent = element.dataset[language];
-      });
+  document.querySelectorAll("[data-ka]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
 
-      localStorage.setItem("sassy-language", language);
-    }
+  localStorage.setItem("sassy-language", language);
+  renderCart();
+}
 
-    const savedLanguage = localStorage.getItem("sassy-language");
-    const browserLanguage = navigator.language.toLowerCase();
-    const defaultLanguage = savedLanguage ||
-      (browserLanguage.startsWith("ka") ? "ka" : "en");
+function addToCart(id) {
+  const item = cart.find(product => product.id === id);
 
-    setLanguage(defaultLanguage);
-  </script>
+  if (item) {
+    item.quantity++;
+  } else {
+    cart.push({ id: id, quantity: 1 });
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+  const cartTotal = document.getElementById("cart-total");
+
+  let total = 0;
+  let count = 0;
+
+  if (cart.length === 0) {
+    cartItems.textContent = currentLanguage === "ka"
+      ? "კალათა ცარიელია"
+      : "Your cart is empty";
+  } else {
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+      const product = products.find(p => p.id === item.id);
+      const name = currentLanguage === "ka" ? product.nameKa : product.nameEn;
+      const lineTotal = product.price * item.quantity;
+
+      total += lineTotal;
+      count += item.quantity;
+
+      const row = document.createElement("p");
+      row.textContent = `${name} — ${item.quantity} × ${product.price} ₾ = ${lineTotal} ₾ `;
+
+      const removeButton = document.createElement("button");
+      removeButton.textContent = currentLanguage === "ka" ? "წაშლა" : "Remove";
+      removeButton.onclick = () => removeFromCart(item.id);
+
+      row.appendChild(removeButton);
+      cartItems.appendChild(row);
+    });
+  }
+
+  cartCount.textContent = count;
+  cartTotal.textContent = total;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
+function toggleCart() {
+  document.getElementById("cart").scrollIntoView({ behavior: "smooth" });
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert(currentLanguage === "ka"
+      ? "გთხოვ, ჯერ დაამატე პროდუქტი კალათაში."
+      : "Please add a product to your cart first.");
+    return;
+  }
+
+  let message = currentLanguage === "ka"
+    ? "გამარჯობა! მინდა შეკვეთის გაფორმება:\n"
+    : "Hello! I would like to place an order:\n";
+
+  let total = 0;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    const name = currentLanguage === "ka" ? product.nameKa : product.nameEn;
+
+    message += `${name} × ${item.quantity} — ${product.price * item.quantity} GEL\n`;
+    total += product.price * item.quantity;
+  });
+
+  message += `\n${currentLanguage === "ka" ? "ჯამი" : "Total"}: ${total} GEL`;
+
+  const instagramUrl = "https://www.instagram.com/sassy.jewellery_/";
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(message)
+      .then(() => alert(currentLanguage === "ka"
+        ? "შეკვეთის ტექსტი დაკოპირდა! Instagram-ზე გახსნის შემდეგ ჩასვი შეტყობინებაში."
+        : "Order copied! Paste the message into Instagram."));
+  } else {
+    alert(message);
+  }
+
+  window.open(instagramUrl, "_blank");
+}
+
+const savedLanguage = localStorage.getItem("sassy-language");
+const browserLanguage = navigator.language.toLowerCase();
+const defaultLanguage = savedLanguage || (browserLanguage.startsWith("ka") ? "ka" : "en");
+
+setLanguage(defaultLanguage);
+renderCart();
+</script>
 
 </body>
 </html>
