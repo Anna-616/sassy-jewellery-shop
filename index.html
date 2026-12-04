@@ -1,40 +1,125 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SASSY JEWELLERY</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SASSY JEWELLERY - Elegant stainless steel jewelry.">
+  <title>SASSY JEWELLERY</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>SASSY JEWELLERY</h1>
-        <p>Elegance in every detail</p>
-    </header>
+  <header class="header">
+    <a href="#" class="logo">SASSY <span>JEWELLERY</span></a>
 
-    <nav>
-        <a href="#">Home</a>
-        <a href="#collection">Collection</a>
-        <a href="#contact">Contact</a>
+    <nav class="nav">
+      <a href="#home" data-ka="მთავარი" data-en="Home">მთავარი</a>
+      <a href="#collection" data-ka="კოლექცია" data-en="Collection">კოლექცია</a>
+      <a href="#about" data-ka="ჩვენ შესახებ" data-en="About us">ჩვენ შესახებ</a>
     </nav>
 
-    <main>
-        <h2>Discover Your Elegance</h2>
-        <p>Beautiful jewellery for every moment.</p>
-        <a class="shop-button" href="#collection">SHOP NOW</a>
-    </main>
+    <div class="languages">
+      <button onclick="setLanguage('ka')">ქართული</button>
+      <button onclick="setLanguage('en')">EN</button>
+    </div>
+  </header>
 
-    <section id="collection">
-        <h2>Our Collection</h2>
-        <p>Discover your favourite pieces.</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow" data-ka="ელეგანტურობა ყოველდღე" data-en="ELEGANCE EVERY DAY">
+          ელეგანტურობა ყოველდღე
+        </p>
+
+        <h1 data-ka="შენი სტილი. შენი ბრწყინვალება." data-en="Your style. Your sparkle.">
+          შენი სტილი. შენი ბრწყინვალება.
+        </h1>
+
+        <p class="hero-text"
+           data-ka="აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს."
+           data-en="Discover jewelry that celebrates your individuality.">
+          აღმოაჩინე სამკაულები, რომლებიც შენს ინდივიდუალობას უსვამს ხაზს.
+        </p>
+
+        <a href="#collection" class="main-button"
+           data-ka="კოლექციის ნახვა" data-en="Explore collection">
+          კოლექციის ნახვა
+        </a>
+      </div>
     </section>
 
-    <footer id="contact">
-        <p>© 2026 SASSY JEWELLERY</p>
-        <p>Made with love.</p>
-    </footer>
+    <section class="collection" id="collection">
+      <p class="eyebrow" data-ka="SASSY-ის არჩევანი" data-en="THE SASSY EDIT">
+        SASSY-ის არჩევანი
+      </p>
+
+      <h2 data-ka="ჩვენი კოლექცია" data-en="Our Collection">
+        ჩვენი კოლექცია
+      </h2>
+
+      <div class="products">
+        <article class="product">
+          <div class="product-image image-one">✧</div>
+          <h3 data-ka="სამაჯურები" data-en="Bracelets">სამაჯურები</h3>
+          <p data-ka="აღმოაჩინე შენი ფავორიტი" data-en="Find your favorite">აღმოაჩინე შენი ფავორიტი</p>
+        </article>
+
+        <article class="product">
+          <div class="product-image image-two">◇</div>
+          <h3 data-ka="ყელსაბამები" data-en="Necklaces">ყელსაბამები</h3>
+          <p data-ka="დახვეწილი დეტალები" data-en="Delicate details">დახვეწილი დეტალები</p>
+        </article>
+
+        <article class="product">
+          <div class="product-image image-three">♡</div>
+          <h3 data-ka="საყურეები" data-en="Earrings">საყურეები</h3>
+          <p data-ka="შენი ყოველდღიური ელეგანტურობა" data-en="Everyday elegance">შენი ყოველდღიური ელეგანტურობა</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">SASSY JEWELLERY</p>
+      <h2 data-ka="პატარა დეტალები ქმნის დიდ განსხვავებას."
+          data-en="Little details make a big difference.">
+        პატარა დეტალები ქმნის დიდ განსხვავებას.
+      </h2>
+      <p data-ka="შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს."
+         data-en="Choose jewelry that expresses your personality.">
+        შეარჩიე სამკაული, რომელიც შენს ხასიათს გამოხატავს.
+      </p>
+      <a class="main-button" href="https://www.instagram.com/sassy.jewellery_/"
+         target="_blank" rel="noopener"
+         data-ka="შეკვეთა Instagram-ზე" data-en="Order on Instagram">
+        შეკვეთა Instagram-ზე
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SASSY JEWELLERY</p>
+    <p data-ka="შექმნილია სიყვარულით ♡" data-en="Made with love ♡">შექმნილია სიყვარულით ♡</p>
+  </footer>
+
+  <script>
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-ka]").forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+
+      localStorage.setItem("sassy-language", language);
+    }
+
+    const savedLanguage = localStorage.getItem("sassy-language");
+    const browserLanguage = navigator.language.toLowerCase();
+    const defaultLanguage = savedLanguage ||
+      (browserLanguage.startsWith("ka") ? "ka" : "en");
+
+    setLanguage(defaultLanguage);
+  </script>
 
 </body>
 </html>
